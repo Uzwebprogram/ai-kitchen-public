@@ -1,0 +1,217 @@
+{
+  "enabled": true,
+  "sslRequired": "external",
+  "defaultSignatureAlgorithm": "RS256",
+  "accessTokenLifespan": 300,
+  "revokeRefreshToken": true,
+  "refreshTokenMaxReuse": 0,
+  "registrationAllowed": false,
+  "resetPasswordAllowed": false,
+  "rememberMe": false,
+  "eventsEnabled": true,
+  "eventsExpiration": 7776000,
+  "adminEventsEnabled": true,
+  "adminEventsDetailsEnabled": false,
+  "realm": "staff",
+  "displayName": "AI Kitchen Core Admin",
+  "ssoSessionIdleTimeout": 1800,
+  "ssoSessionMaxLifespan": 36000,
+  "bruteForceProtected": true,
+  "permanentLockout": false,
+  "failureFactor": 5,
+  "waitIncrementSeconds": 60,
+  "maxFailureWaitSeconds": 900,
+  "maxDeltaTimeSeconds": 43200,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "passwordPolicy": "length(12) and notUsername and notEmail and passwordHistory(5)",
+  "otpPolicyType": "totp",
+  "otpPolicyAlgorithm": "HmacSHA1",
+  "otpPolicyDigits": 6,
+  "otpPolicyPeriod": 30,
+  "browserFlow": "staff browser with mandatory 2fa",
+  "authenticationFlows": [
+    {
+      "alias": "staff browser with mandatory 2fa",
+      "description": "Password plus mandatory second factor",
+      "providerId": "basic-flow",
+      "topLevel": true,
+      "builtIn": false,
+      "authenticationExecutions": [
+        {
+          "authenticator": "auth-cookie",
+          "requirement": "ALTERNATIVE",
+          "priority": 10,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        },
+        {
+          "flowAlias": "staff forms",
+          "requirement": "ALTERNATIVE",
+          "priority": 20,
+          "autheticatorFlow": true,
+          "userSetupAllowed": false
+        }
+      ]
+    },
+    {
+      "alias": "staff forms",
+      "description": "Username and password, then TOTP. TOTP setup is forced on first login.",
+      "providerId": "basic-flow",
+      "topLevel": false,
+      "builtIn": false,
+      "authenticationExecutions": [
+        {
+          "authenticator": "auth-username-password-form",
+          "requirement": "REQUIRED",
+          "priority": 10,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        },
+        {
+          "authenticator": "auth-otp-form",
+          "requirement": "REQUIRED",
+          "priority": 20,
+          "autheticatorFlow": false,
+          "userSetupAllowed": false
+        }
+      ]
+    }
+  ],
+  "requiredActions": [
+    {
+      "alias": "CONFIGURE_TOTP",
+      "name": "Configure OTP",
+      "providerId": "CONFIGURE_TOTP",
+      "enabled": true,
+      "defaultAction": true,
+      "priority": 10,
+      "config": {}
+    },
+    {
+      "alias": "webauthn-register",
+      "name": "Webauthn Register",
+      "providerId": "webauthn-register",
+      "enabled": true,
+      "defaultAction": false,
+      "priority": 20,
+      "config": {}
+    },
+    {
+      "alias": "UPDATE_PASSWORD",
+      "name": "Update Password",
+      "providerId": "UPDATE_PASSWORD",
+      "enabled": true,
+      "defaultAction": false,
+      "priority": 30,
+      "config": {}
+    }
+  ],
+  "roles": {
+    "realm": [
+      {
+        "name": "SUPER_ADMIN",
+        "description": "Super admin"
+      },
+      {
+        "name": "ADMIN",
+        "description": "Admin"
+      },
+      {
+        "name": "PRODUCT_MANAGER",
+        "description": "Mahsulot menejeri"
+      },
+      {
+        "name": "AI_MANAGER",
+        "description": "AI menejer"
+      },
+      {
+        "name": "AI_ENGINEER",
+        "description": "AI muhandis"
+      },
+      {
+        "name": "CONTENT_MANAGER",
+        "description": "Kontent menejer"
+      },
+      {
+        "name": "FINANCE_MANAGER",
+        "description": "Moliya menejeri"
+      },
+      {
+        "name": "MARKETING_MANAGER",
+        "description": "Marketing menejeri"
+      },
+      {
+        "name": "SUPPORT_MANAGER",
+        "description": "Qo'llab-quvvatlash"
+      },
+      {
+        "name": "HARDWARE_MANAGER",
+        "description": "Uskuna menejeri"
+      },
+      {
+        "name": "INTEGRATION_MANAGER",
+        "description": "Integratsiya menejeri"
+      },
+      {
+        "name": "ANALYST",
+        "description": "Analitik"
+      },
+      {
+        "name": "VIEWER",
+        "description": "Faqat ko'rish"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "core-admin",
+      "name": "Core Admin",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "${STAFF_ADMIN_REDIRECT_URI}"
+      ],
+      "webOrigins": [
+        "+"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "${STAFF_ADMIN_REDIRECT_URI}"
+      },
+      "fullScopeAllowed": true,
+      "defaultClientScopes": [
+        "roles",
+        "basic",
+        "profile",
+        "email"
+      ],
+      "optionalClientScopes": [],
+      "protocolMappers": [
+        {
+          "name": "admin api audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.custom.audience": "ai-kitchen-admin-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false",
+            "introspection.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "internationalizationEnabled": true,
+  "supportedLocales": [
+    "uz",
+    "ru",
+    "en"
+  ],
+  "defaultLocale": "uz",
+  "loginTheme": "aikitchen"
+}

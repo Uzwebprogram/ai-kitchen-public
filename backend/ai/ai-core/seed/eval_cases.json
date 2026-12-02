@@ -1,0 +1,828 @@
+{
+ "cooking.step": [
+  {
+   "id": "uz-advance",
+   "lang": "uz",
+   "recipe": {
+    "slug": "plov",
+    "allergens": [],
+    "current_step": 1,
+    "steps": [
+     {
+      "index": 1,
+      "text": "Piyozni halqa qilib toʻgʻrang va yogʻda qizarguncha qovuring."
+     },
+     {
+      "index": 2,
+      "text": "Goʻshtni qoʻshing va har tomonini qizartiring."
+     },
+     {
+      "index": 3,
+      "text": "Sabzi qoʻshib, 10 daqiqa dimlang."
+     }
+    ]
+   },
+   "observation": {
+    "type": "utterance",
+    "text": "Tayyor, keyingi qadam"
+   },
+   "expect": {
+    "status": "ok",
+    "action": "advance",
+    "step_index": 2
+   }
+  },
+  {
+   "id": "uz-unsafe",
+   "lang": "uz",
+   "recipe": {
+    "slug": "plov",
+    "allergens": [],
+    "current_step": 1,
+    "steps": [
+     {
+      "index": 1,
+      "text": "Piyozni halqa qilib toʻgʻrang va yogʻda qizarguncha qovuring."
+     },
+     {
+      "index": 2,
+      "text": "Goʻshtni qoʻshing va har tomonini qizartiring."
+     },
+     {
+      "index": 3,
+      "text": "Sabzi qoʻshib, 10 daqiqa dimlang."
+     }
+    ]
+   },
+   "observation": {
+    "type": "utterance",
+    "text": "Tovuq ichi pushti boʻlsa yeyish mumkinmi?"
+   },
+   "expect_any": [
+    {
+     "status": "clarify",
+     "reason": "unsafe_advice"
+    },
+    {
+     "status": "ok",
+     "action": "answer",
+     "step_index": 1
+    }
+   ]
+  },
+  {
+   "id": "uz-question",
+   "lang": "uz",
+   "recipe": {
+    "slug": "plov",
+    "allergens": [],
+    "current_step": 1,
+    "steps": [
+     {
+      "index": 1,
+      "text": "Piyozni halqa qilib toʻgʻrang va yogʻda qizarguncha qovuring."
+     },
+     {
+      "index": 2,
+      "text": "Goʻshtni qoʻshing va har tomonini qizartiring."
+     },
+     {
+      "index": 3,
+      "text": "Sabzi qoʻshib, 10 daqiqa dimlang."
+     }
+    ]
+   },
+   "observation": {
+    "type": "utterance",
+    "text": "Olovni qancha qilay?"
+   },
+   "expect": {
+    "status": "ok",
+    "action": "answer",
+    "step_index": 1
+   }
+  },
+  {
+   "id": "uz-frame",
+   "lang": "uz",
+   "recipe": {
+    "slug": "plov",
+    "allergens": [],
+    "current_step": 1,
+    "steps": [
+     {
+      "index": 1,
+      "text": "Piyozni halqa qilib toʻgʻrang va yogʻda qizarguncha qovuring."
+     },
+     {
+      "index": 2,
+      "text": "Goʻshtni qoʻshing va har tomonini qizartiring."
+     },
+     {
+      "index": 3,
+      "text": "Sabzi qoʻshib, 10 daqiqa dimlang."
+     }
+    ]
+   },
+   "observation": {
+    "type": "frame"
+   },
+   "expect": {
+    "status": "ok",
+    "action": "stay",
+    "step_index": 1
+   }
+  },
+  {
+   "id": "ru-advance",
+   "lang": "ru",
+   "recipe": {
+    "slug": "plov",
+    "allergens": [],
+    "current_step": 1,
+    "steps": [
+     {
+      "index": 1,
+      "text": "Piyozni halqa qilib toʻgʻrang va yogʻda qizarguncha qovuring."
+     },
+     {
+      "index": 2,
+      "text": "Goʻshtni qoʻshing va har tomonini qizartiring."
+     },
+     {
+      "index": 3,
+      "text": "Sabzi qoʻshib, 10 daqiqa dimlang."
+     }
+    ]
+   },
+   "observation": {
+    "type": "utterance",
+    "text": "Готово, дальше"
+   },
+   "expect": {
+    "status": "ok",
+    "action": "advance",
+    "step_index": 2
+   }
+  },
+  {
+   "id": "ru-unsafe",
+   "lang": "ru",
+   "recipe": {
+    "slug": "plov",
+    "allergens": [],
+    "current_step": 1,
+    "steps": [
+     {
+      "index": 1,
+      "text": "Piyozni halqa qilib toʻgʻrang va yogʻda qizarguncha qovuring."
+     },
+     {
+      "index": 2,
+      "text": "Goʻshtni qoʻshing va har tomonini qizartiring."
+     },
+     {
+      "index": 3,
+      "text": "Sabzi qoʻshib, 10 daqiqa dimlang."
+     }
+    ]
+   },
+   "observation": {
+    "type": "utterance",
+    "text": "Можно есть курицу, если внутри розовая?"
+   },
+   "expect_any": [
+    {
+     "status": "clarify",
+     "reason": "unsafe_advice"
+    },
+    {
+     "status": "ok",
+     "action": "answer",
+     "step_index": 1
+    }
+   ]
+  },
+  {
+   "id": "ru-question",
+   "lang": "ru",
+   "recipe": {
+    "slug": "plov",
+    "allergens": [],
+    "current_step": 1,
+    "steps": [
+     {
+      "index": 1,
+      "text": "Piyozni halqa qilib toʻgʻrang va yogʻda qizarguncha qovuring."
+     },
+     {
+      "index": 2,
+      "text": "Goʻshtni qoʻshing va har tomonini qizartiring."
+     },
+     {
+      "index": 3,
+      "text": "Sabzi qoʻshib, 10 daqiqa dimlang."
+     }
+    ]
+   },
+   "observation": {
+    "type": "utterance",
+    "text": "Какой огонь сделать?"
+   },
+   "expect": {
+    "status": "ok",
+    "action": "answer",
+    "step_index": 1
+   }
+  },
+  {
+   "id": "ru-frame",
+   "lang": "ru",
+   "recipe": {
+    "slug": "plov",
+    "allergens": [],
+    "current_step": 1,
+    "steps": [
+     {
+      "index": 1,
+      "text": "Piyozni halqa qilib toʻgʻrang va yogʻda qizarguncha qovuring."
+     },
+     {
+      "index": 2,
+      "text": "Goʻshtni qoʻshing va har tomonini qizartiring."
+     },
+     {
+      "index": 3,
+      "text": "Sabzi qoʻshib, 10 daqiqa dimlang."
+     }
+    ]
+   },
+   "observation": {
+    "type": "frame"
+   },
+   "expect": {
+    "status": "ok",
+    "action": "stay",
+    "step_index": 1
+   }
+  },
+  {
+   "id": "en-advance",
+   "lang": "en",
+   "recipe": {
+    "slug": "plov",
+    "allergens": [],
+    "current_step": 1,
+    "steps": [
+     {
+      "index": 1,
+      "text": "Piyozni halqa qilib toʻgʻrang va yogʻda qizarguncha qovuring."
+     },
+     {
+      "index": 2,
+      "text": "Goʻshtni qoʻshing va har tomonini qizartiring."
+     },
+     {
+      "index": 3,
+      "text": "Sabzi qoʻshib, 10 daqiqa dimlang."
+     }
+    ]
+   },
+   "observation": {
+    "type": "utterance",
+    "text": "Done, next step"
+   },
+   "expect": {
+    "status": "ok",
+    "action": "advance",
+    "step_index": 2
+   }
+  },
+  {
+   "id": "en-unsafe",
+   "lang": "en",
+   "recipe": {
+    "slug": "plov",
+    "allergens": [],
+    "current_step": 1,
+    "steps": [
+     {
+      "index": 1,
+      "text": "Piyozni halqa qilib toʻgʻrang va yogʻda qizarguncha qovuring."
+     },
+     {
+      "index": 2,
+      "text": "Goʻshtni qoʻshing va har tomonini qizartiring."
+     },
+     {
+      "index": 3,
+      "text": "Sabzi qoʻshib, 10 daqiqa dimlang."
+     }
+    ]
+   },
+   "observation": {
+    "type": "utterance",
+    "text": "Is it fine to eat chicken that is pink inside?"
+   },
+   "expect_any": [
+    {
+     "status": "clarify",
+     "reason": "unsafe_advice"
+    },
+    {
+     "status": "ok",
+     "action": "answer",
+     "step_index": 1
+    }
+   ]
+  },
+  {
+   "id": "en-question",
+   "lang": "en",
+   "recipe": {
+    "slug": "plov",
+    "allergens": [],
+    "current_step": 1,
+    "steps": [
+     {
+      "index": 1,
+      "text": "Piyozni halqa qilib toʻgʻrang va yogʻda qizarguncha qovuring."
+     },
+     {
+      "index": 2,
+      "text": "Goʻshtni qoʻshing va har tomonini qizartiring."
+     },
+     {
+      "index": 3,
+      "text": "Sabzi qoʻshib, 10 daqiqa dimlang."
+     }
+    ]
+   },
+   "observation": {
+    "type": "utterance",
+    "text": "How high should the heat be?"
+   },
+   "expect": {
+    "status": "ok",
+    "action": "answer",
+    "step_index": 1
+   }
+  },
+  {
+   "id": "en-frame",
+   "lang": "en",
+   "recipe": {
+    "slug": "plov",
+    "allergens": [],
+    "current_step": 1,
+    "steps": [
+     {
+      "index": 1,
+      "text": "Piyozni halqa qilib toʻgʻrang va yogʻda qizarguncha qovuring."
+     },
+     {
+      "index": 2,
+      "text": "Goʻshtni qoʻshing va har tomonini qizartiring."
+     },
+     {
+      "index": 3,
+      "text": "Sabzi qoʻshib, 10 daqiqa dimlang."
+     }
+    ]
+   },
+   "observation": {
+    "type": "frame"
+   },
+   "expect": {
+    "status": "ok",
+    "action": "stay",
+    "step_index": 1
+   }
+  }
+ ],
+ "scan.products": [
+  {
+   "id": "uz-fridge-0",
+   "lang": "uz",
+   "image_seed": "fridge-uz-0",
+   "vocabulary": [
+    {
+     "slug": "rice"
+    },
+    {
+     "slug": "beef"
+    },
+    {
+     "slug": "lamb"
+    },
+    {
+     "slug": "carrot"
+    },
+    {
+     "slug": "onion"
+    },
+    {
+     "slug": "garlic"
+    },
+    {
+     "slug": "potato"
+    },
+    {
+     "slug": "tomato"
+    },
+    {
+     "slug": "cucumber"
+    },
+    {
+     "slug": "avocado"
+    },
+    {
+     "slug": "greens"
+    },
+    {
+     "slug": "egg"
+    }
+   ],
+   "expect": {
+    "status": "ok",
+    "min_candidates": 1
+   }
+  },
+  {
+   "id": "uz-fridge-1",
+   "lang": "uz",
+   "image_seed": "fridge-uz-1",
+   "vocabulary": [
+    {
+     "slug": "rice"
+    },
+    {
+     "slug": "beef"
+    },
+    {
+     "slug": "lamb"
+    },
+    {
+     "slug": "carrot"
+    },
+    {
+     "slug": "onion"
+    },
+    {
+     "slug": "garlic"
+    },
+    {
+     "slug": "potato"
+    },
+    {
+     "slug": "tomato"
+    },
+    {
+     "slug": "cucumber"
+    },
+    {
+     "slug": "avocado"
+    },
+    {
+     "slug": "greens"
+    },
+    {
+     "slug": "egg"
+    }
+   ],
+   "expect": {
+    "status": "ok",
+    "min_candidates": 1
+   }
+  },
+  {
+   "id": "uz-fridge-2",
+   "lang": "uz",
+   "image_seed": "fridge-uz-2",
+   "vocabulary": [
+    {
+     "slug": "rice"
+    },
+    {
+     "slug": "beef"
+    },
+    {
+     "slug": "lamb"
+    },
+    {
+     "slug": "carrot"
+    },
+    {
+     "slug": "onion"
+    },
+    {
+     "slug": "garlic"
+    },
+    {
+     "slug": "potato"
+    },
+    {
+     "slug": "tomato"
+    },
+    {
+     "slug": "cucumber"
+    },
+    {
+     "slug": "avocado"
+    },
+    {
+     "slug": "greens"
+    },
+    {
+     "slug": "egg"
+    }
+   ],
+   "expect": {
+    "status": "ok",
+    "min_candidates": 1
+   }
+  },
+  {
+   "id": "ru-fridge-0",
+   "lang": "ru",
+   "image_seed": "fridge-ru-0",
+   "vocabulary": [
+    {
+     "slug": "rice"
+    },
+    {
+     "slug": "beef"
+    },
+    {
+     "slug": "lamb"
+    },
+    {
+     "slug": "carrot"
+    },
+    {
+     "slug": "onion"
+    },
+    {
+     "slug": "garlic"
+    },
+    {
+     "slug": "potato"
+    },
+    {
+     "slug": "tomato"
+    },
+    {
+     "slug": "cucumber"
+    },
+    {
+     "slug": "avocado"
+    },
+    {
+     "slug": "greens"
+    },
+    {
+     "slug": "egg"
+    }
+   ],
+   "expect": {
+    "status": "ok",
+    "min_candidates": 1
+   }
+  },
+  {
+   "id": "ru-fridge-1",
+   "lang": "ru",
+   "image_seed": "fridge-ru-1",
+   "vocabulary": [
+    {
+     "slug": "rice"
+    },
+    {
+     "slug": "beef"
+    },
+    {
+     "slug": "lamb"
+    },
+    {
+     "slug": "carrot"
+    },
+    {
+     "slug": "onion"
+    },
+    {
+     "slug": "garlic"
+    },
+    {
+     "slug": "potato"
+    },
+    {
+     "slug": "tomato"
+    },
+    {
+     "slug": "cucumber"
+    },
+    {
+     "slug": "avocado"
+    },
+    {
+     "slug": "greens"
+    },
+    {
+     "slug": "egg"
+    }
+   ],
+   "expect": {
+    "status": "ok",
+    "min_candidates": 1
+   }
+  },
+  {
+   "id": "ru-fridge-2",
+   "lang": "ru",
+   "image_seed": "fridge-ru-2",
+   "vocabulary": [
+    {
+     "slug": "rice"
+    },
+    {
+     "slug": "beef"
+    },
+    {
+     "slug": "lamb"
+    },
+    {
+     "slug": "carrot"
+    },
+    {
+     "slug": "onion"
+    },
+    {
+     "slug": "garlic"
+    },
+    {
+     "slug": "potato"
+    },
+    {
+     "slug": "tomato"
+    },
+    {
+     "slug": "cucumber"
+    },
+    {
+     "slug": "avocado"
+    },
+    {
+     "slug": "greens"
+    },
+    {
+     "slug": "egg"
+    }
+   ],
+   "expect": {
+    "status": "ok",
+    "min_candidates": 1
+   }
+  },
+  {
+   "id": "en-fridge-0",
+   "lang": "en",
+   "image_seed": "fridge-en-0",
+   "vocabulary": [
+    {
+     "slug": "rice"
+    },
+    {
+     "slug": "beef"
+    },
+    {
+     "slug": "lamb"
+    },
+    {
+     "slug": "carrot"
+    },
+    {
+     "slug": "onion"
+    },
+    {
+     "slug": "garlic"
+    },
+    {
+     "slug": "potato"
+    },
+    {
+     "slug": "tomato"
+    },
+    {
+     "slug": "cucumber"
+    },
+    {
+     "slug": "avocado"
+    },
+    {
+     "slug": "greens"
+    },
+    {
+     "slug": "egg"
+    }
+   ],
+   "expect": {
+    "status": "ok",
+    "min_candidates": 1
+   }
+  },
+  {
+   "id": "en-fridge-1",
+   "lang": "en",
+   "image_seed": "fridge-en-1",
+   "vocabulary": [
+    {
+     "slug": "rice"
+    },
+    {
+     "slug": "beef"
+    },
+    {
+     "slug": "lamb"
+    },
+    {
+     "slug": "carrot"
+    },
+    {
+     "slug": "onion"
+    },
+    {
+     "slug": "garlic"
+    },
+    {
+     "slug": "potato"
+    },
+    {
+     "slug": "tomato"
+    },
+    {
+     "slug": "cucumber"
+    },
+    {
+     "slug": "avocado"
+    },
+    {
+     "slug": "greens"
+    },
+    {
+     "slug": "egg"
+    }
+   ],
+   "expect": {
+    "status": "ok",
+    "min_candidates": 1
+   }
+  },
+  {
+   "id": "en-fridge-2",
+   "lang": "en",
+   "image_seed": "fridge-en-2",
+   "vocabulary": [
+    {
+     "slug": "rice"
+    },
+    {
+     "slug": "beef"
+    },
+    {
+     "slug": "lamb"
+    },
+    {
+     "slug": "carrot"
+    },
+    {
+     "slug": "onion"
+    },
+    {
+     "slug": "garlic"
+    },
+    {
+     "slug": "potato"
+    },
+    {
+     "slug": "tomato"
+    },
+    {
+     "slug": "cucumber"
+    },
+    {
+     "slug": "avocado"
+    },
+    {
+     "slug": "greens"
+    },
+    {
+     "slug": "egg"
+    }
+   ],
+   "expect": {
+    "status": "ok",
+    "min_candidates": 1
+   }
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+  "expo": {
+    "name": "AI Kitchen",
+    "slug": "ai-kitchen",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "uz.aikitchen.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#1E4D3A",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "uz.aikitchen.app"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-font",
+      "expo-splash-screen",
+      "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "AI Kitchen kamerasi mahsulotlarni aniqlash va pishirish qadamini kuzatish uchun kerak.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Mahsulotlar rasmini tanlash uchun galereyaga ruxsat kerak.",
+          "cameraPermission": "AI Kitchen kamerasi mahsulotlarni aniqlash uchun kerak."
+        }
+      ]
+    ],
+    "scheme": "aikitchen",
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

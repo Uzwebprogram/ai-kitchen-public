@@ -1,0 +1,9 @@
+node_modules/
+.env
+target/
+.local/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+dump.rdb

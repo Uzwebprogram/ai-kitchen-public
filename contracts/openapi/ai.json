@@ -1,0 +1,1522 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AI Kitchen · AI Core admin (model configurations, evaluation, usage and cost)",
+    "version": "0.1.0",
+    "description": "Served through the API gateway (http://localhost:8000 locally), staff tokens only. Customers never call AI Core directly: product scans go through Kitchen (POST /v1/scans) and live cooking through the Live Gateway. Errors use {\"error\":{code,message,details,request_id,retryable}}, localised by Accept-Language (uz, ru, en)."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8000"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "staff": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Keycloak realm staff, client core-admin (PKCE), audience ai-kitchen-admin-api"
+      }
+    },
+    "schemas": {
+      "LocalizedText": {
+        "type": "object",
+        "required": [
+          "uz",
+          "ru",
+          "en"
+        ],
+        "properties": {
+          "uz": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ru": {
+            "type": "string",
+            "minLength": 1
+          },
+          "en": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "ModelConfig": {
+        "type": "object",
+        "required": [
+          "feature",
+          "version",
+          "status",
+          "provider",
+          "model",
+          "fallback",
+          "prompt",
+          "params",
+          "pricing"
+        ],
+        "properties": {
+          "feature": {
+            "type": "string",
+            "enum": [
+              "scan.products",
+              "cooking.step"
+            ]
+          },
+          "version": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "published",
+              "retired"
+            ]
+          },
+          "provider": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "fallback": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "provider",
+                  "model"
+                ],
+                "properties": {
+                  "provider": {
+                    "type": "string",
+                    "description": "Known provider adapter: `local` (our own model via an OpenAI-compatible server) or `mock`"
+                  },
+                  "model": {
+                    "type": "string",
+                    "maxLength": 80
+                  }
+                }
+              }
+            ]
+          },
+          "prompt": {
+            "type": "object",
+            "required": [
+              "version",
+              "system"
+            ],
+            "properties": {
+              "version": {
+                "type": "string"
+              },
+              "system": {
+                "$ref": "#/components/schemas/LocalizedText"
+              }
+            }
+          },
+          "params": {
+            "type": "object"
+          },
+          "pricing": {
+            "type": "object",
+            "required": [
+              "version"
+            ],
+            "description": "USD tariff fixed per configuration version",
+            "properties": {
+              "version": {
+                "type": "string"
+              },
+              "input_per_1k": {
+                "type": "number",
+                "minimum": 0
+              },
+              "output_per_1k": {
+                "type": "number",
+                "minimum": 0
+              },
+              "per_image": {
+                "type": "number",
+                "minimum": 0
+              },
+              "per_audio_minute": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          },
+          "created_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "published_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "published_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "Evaluation": {
+        "type": "object",
+        "required": [
+          "id",
+          "version",
+          "passed",
+          "results",
+          "failures",
+          "threshold"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "feature": {
+            "type": "string",
+            "enum": [
+              "scan.products",
+              "cooking.step"
+            ]
+          },
+          "version": {
+            "type": "integer"
+          },
+          "passed": {
+            "type": "boolean",
+            "description": "Every language at or above the threshold"
+          },
+          "results": {
+            "type": "object",
+            "description": "Per language: {cases, passed, rate, by_fallback}; by_fallback counts answers that came from the fallback provider",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "cases": {
+                  "type": "integer"
+                },
+                "passed": {
+                  "type": "integer"
+                },
+                "rate": {
+                  "type": "number"
+                },
+                "by_fallback": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "failures": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "case": {
+                  "type": "string"
+                },
+                "lang": {
+                  "type": "string"
+                },
+                "why": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "threshold": {
+            "type": "number"
+          },
+          "created_by": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "UsageRow": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Day, month, feature, provider/model, account, session or feature@version"
+          },
+          "calls": {
+            "type": "integer"
+          },
+          "cost_usd_micros": {
+            "type": "integer",
+            "description": "Millionths of a US dollar"
+          },
+          "fallback_calls": {
+            "type": "integer"
+          },
+          "degraded_calls": {
+            "type": "integer"
+          },
+          "clarify_calls": {
+            "type": "integer"
+          },
+          "input_tokens": {
+            "type": "integer"
+          },
+          "output_tokens": {
+            "type": "integer"
+          },
+          "images": {
+            "type": "integer"
+          },
+          "audio_seconds": {
+            "type": "number"
+          },
+          "p95_latency_ms": {
+            "type": "integer"
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "details",
+              "request_id",
+              "retryable"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "VALIDATION_ERROR",
+                  "TRANSLATION_MISSING",
+                  "AUTH_REQUIRED",
+                  "AUTH_INVALID_TOKEN",
+                  "FORBIDDEN",
+                  "NOT_FOUND",
+                  "METHOD_NOT_ALLOWED",
+                  "VERSION_CONFLICT",
+                  "EVALUATION_REQUIRED",
+                  "NO_PUBLISHED_CONFIG",
+                  "QUOTA_EXCEEDED",
+                  "RATE_LIMITED",
+                  "SERVICE_UNAVAILABLE",
+                  "INTERNAL_ERROR"
+                ]
+              },
+              "message": {
+                "type": "string",
+                "description": "Localised, ready to show"
+              },
+              "details": {
+                "type": "object"
+              },
+              "request_id": {
+                "type": "string"
+              },
+              "retryable": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/v1/admin/ai/configs": {
+      "get": {
+        "operationId": "listAiConfigs",
+        "security": [
+          {
+            "staff": []
+          }
+        ],
+        "summary": "Published and draft configuration per feature. Roles: SUPER_ADMIN, ADMIN, AI_MANAGER, AI_ENGINEER, PRODUCT_MANAGER",
+        "responses": {
+          "200": {
+            "description": "One row per feature",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "items"
+                  ],
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "feature": {
+                            "type": "string",
+                            "enum": [
+                              "scan.products",
+                              "cooking.step"
+                            ]
+                          },
+                          "published": {
+                            "oneOf": [
+                              {
+                                "type": "null"
+                              },
+                              {
+                                "$ref": "#/components/schemas/ModelConfig"
+                              }
+                            ]
+                          },
+                          "draft": {
+                            "oneOf": [
+                              {
+                                "type": "null"
+                              },
+                              {
+                                "$ref": "#/components/schemas/ModelConfig"
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No or invalid token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ],
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_INVALID_TOKEN"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Staff token without a permitted role",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ],
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "FORBIDDEN"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "A dependency is unavailable; retryable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ],
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "SERVICE_UNAVAILABLE"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/ai/configs/{feature}": {
+      "get": {
+        "operationId": "getAiConfig",
+        "security": [
+          {
+            "staff": []
+          }
+        ],
+        "summary": "Last 20 versions and last 20 reference runs. Same roles as the list",
+        "parameters": [
+          {
+            "name": "feature",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "scan.products",
+                "cooking.step"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Versions and evaluations",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "feature",
+                    "versions",
+                    "evaluations"
+                  ],
+                  "properties": {
+                    "feature": {
+                      "type": "string",
+                      "enum": [
+                        "scan.products",
+                        "cooking.step"
+                      ]
+                    },
+                    "versions": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ModelConfig"
+                      }
+                    },
+                    "evaluations": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Evaluation"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No or invalid token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ],
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_INVALID_TOKEN"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Staff token without a permitted role",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ],
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "FORBIDDEN"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown feature or version",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ],
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "NOT_FOUND"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "A dependency is unavailable; retryable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ],
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "SERVICE_UNAVAILABLE"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/ai/configs/{feature}/draft": {
+      "put": {
+        "operationId": "saveAiDraft",
+        "security": [
+          {
+            "staff": []
+          }
+        ],
+        "summary": "Create or replace the feature's draft. base_version is the version you edited (the draft's, else the published one; 0 if none); a stale one gives 409 VERSION_CONFLICT with details.current_version. Roles: SUPER_ADMIN, AI_MANAGER, AI_ENGINEER",
+        "parameters": [
+          {
+            "name": "feature",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "scan.products",
+                "cooking.step"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "base_version",
+                  "provider",
+                  "model",
+                  "prompt",
+                  "pricing"
+                ],
+                "properties": {
+                  "base_version": {
+                    "type": "integer"
+                  },
+                  "provider": {
+                    "type": "string"
+                  },
+                  "model": {
+                    "type": "string",
+                    "maxLength": 80
+                  },
+                  "fallback": {
+                    "oneOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "provider",
+                          "model"
+                        ],
+                        "properties": {
+                          "provider": {
+                            "type": "string",
+                            "description": "Known provider adapter: `local` (our own model via an OpenAI-compatible server) or `mock`"
+                          },
+                          "model": {
+                            "type": "string",
+                            "maxLength": 80
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  "prompt": {
+                    "type": "object",
+                    "required": [
+                      "version",
+                      "system"
+                    ],
+                    "properties": {
+                      "version": {
+                        "type": "string"
+                      },
+                      "system": {
+                        "$ref": "#/components/schemas/LocalizedText"
+                      }
+                    }
+                  },
+                  "params": {
+                    "type": "object",
+                    "description": "Provider parameters, at most 4000 bytes as JSON"
+                  },
+                  "pricing": {
+                    "type": "object",
+                    "required": [
+                      "version"
+                    ],
+                    "description": "USD tariff fixed per configuration version",
+                    "properties": {
+                      "version": {
+                        "type": "string"
+                      },
+                      "input_per_1k": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "output_per_1k": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "per_image": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "per_audio_minute": {
+                        "type": "number",
+                        "minimum": 0
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Draft saved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "feature",
+                    "version",
+                    "status"
+                  ],
+                  "properties": {
+                    "feature": {
+                      "type": "string",
+                      "enum": [
+                        "scan.products",
+                        "cooking.step"
+                      ]
+                    },
+                    "version": {
+                      "type": "integer"
+                    },
+                    "status": {
+                      "const": "draft"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid fields, or a prompt language missing (TRANSLATION_MISSING, details.lang)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ],
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "VALIDATION_ERROR",
+                            "TRANSLATION_MISSING"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No or invalid token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ],
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_INVALID_TOKEN"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Staff token without a permitted role",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ],
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "FORBIDDEN"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown feature or version",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ],
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "NOT_FOUND"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Someone saved a newer version",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ],
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "VERSION_CONFLICT"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "A dependency is unavailable; retryable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ],
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "SERVICE_UNAVAILABLE"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/ai/configs/{feature}/versions/{version}/evaluations": {
+      "post": {
+        "operationId": "evaluateAiConfig",
+        "security": [
+          {
+            "staff": []
+          }
+        ],
+        "summary": "Reference run of this version over the published evaluation set, per language (uz, ru, en). No quota, no billing; the same safety gate as live calls. Safe to repeat: each call is a new run. Same roles as the draft",
+        "parameters": [
+          {
+            "name": "feature",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "scan.products",
+                "cooking.step"
+              ]
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "The run",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Evaluation"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No or invalid token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ],
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_INVALID_TOKEN"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Staff token without a permitted role",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ],
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "FORBIDDEN"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown feature or version",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ],
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "NOT_FOUND"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "A dependency is unavailable; retryable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ],
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "SERVICE_UNAVAILABLE"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/ai/configs/{feature}/versions/{version}/publish": {
+      "post": {
+        "operationId": "publishAiConfig",
+        "security": [
+          {
+            "staff": []
+          }
+        ],
+        "summary": "Publish a version whose latest reference run passed, or roll back to a version that was published before (no new run needed). The previous published version is retired. Publishing the current version again is a no-op. Roles: SUPER_ADMIN, AI_MANAGER",
+        "parameters": [
+          {
+            "name": "feature",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "scan.products",
+                "cooking.step"
+              ]
+            }
+          },
+          {
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Now live",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "feature",
+                    "version",
+                    "status"
+                  ],
+                  "properties": {
+                    "feature": {
+                      "type": "string",
+                      "enum": [
+                        "scan.products",
+                        "cooking.step"
+                      ]
+                    },
+                    "version": {
+                      "type": "integer"
+                    },
+                    "status": {
+                      "const": "published"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No or invalid token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ],
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_INVALID_TOKEN"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Staff token without a permitted role",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ],
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "FORBIDDEN"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown feature or version",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ],
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "NOT_FOUND"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "No passing reference run for this version",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ],
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "EVALUATION_REQUIRED"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "A dependency is unavailable; retryable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ],
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "SERVICE_UNAVAILABLE"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/admin/ai/usage": {
+      "get": {
+        "operationId": "getAiUsage",
+        "security": [
+          {
+            "staff": []
+          }
+        ],
+        "summary": "Calls, cost and p95 latency, grouped. Days in Asia/Tashkent; at most 366 days; default the last 30. Roles: SUPER_ADMIN, ADMIN, AI_MANAGER, AI_ENGINEER, PRODUCT_MANAGER, FINANCE_MANAGER, ANALYST",
+        "parameters": [
+          {
+            "name": "group_by",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "day",
+                "month",
+                "feature",
+                "model",
+                "account",
+                "session",
+                "config"
+              ],
+              "default": "day"
+            },
+            "description": "Grouping key"
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "First day (inclusive)"
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            },
+            "description": "Last day (inclusive), default today"
+          },
+          {
+            "name": "feature",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "scan.products",
+                "cooking.step"
+              ]
+            },
+            "description": "Only this feature"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Report",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "from",
+                    "to",
+                    "group_by",
+                    "currency",
+                    "total_cost_usd_micros",
+                    "total_calls",
+                    "items"
+                  ],
+                  "properties": {
+                    "from": {
+                      "type": "string",
+                      "format": "date"
+                    },
+                    "to": {
+                      "type": "string",
+                      "format": "date"
+                    },
+                    "group_by": {
+                      "type": "string"
+                    },
+                    "currency": {
+                      "const": "USD"
+                    },
+                    "total_cost_usd_micros": {
+                      "type": "integer"
+                    },
+                    "total_calls": {
+                      "type": "integer"
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/UsageRow"
+                      },
+                      "maxItems": 500
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid fields; details.field names the first one",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ],
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "VALIDATION_ERROR"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No or invalid token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ],
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_INVALID_TOKEN"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Staff token without a permitted role",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ],
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "FORBIDDEN"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "A dependency is unavailable; retryable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ],
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "SERVICE_UNAVAILABLE"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

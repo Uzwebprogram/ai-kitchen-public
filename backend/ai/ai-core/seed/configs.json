@@ -1,0 +1,20 @@
+{
+  "scan.products": {
+    "provider": "mock", "model": "mock-vision-1", "fallback": { "provider": "mock", "model": "mock-vision-lite" },
+    "prompt": { "version": "scan-v1", "system": {
+      "uz": "Rasmdagi oziq-ovqat mahsulotlarini faqat berilgan roʻyxatdan aniqlang. Har biriga ishonch darajasini bering. Ishonchingiz komil boʻlmasa, qoʻshmang.",
+      "ru": "Определите продукты на фото только из данного списка. Для каждого укажите уверенность. Если не уверены, не добавляйте.",
+      "en": "Identify the food products in the photo using only the given list. Give a confidence for each. Leave out anything you are unsure about." } },
+    "params": { "max_candidates": 8 },
+    "pricing": { "version": "mock-p1", "input_per_1k": 0.00015, "output_per_1k": 0.0006, "per_image": 0.002, "per_audio_minute": 0 }
+  },
+  "cooking.step": {
+    "provider": "mock", "model": "mock-step-1", "fallback": { "provider": "mock", "model": "mock-step-lite" },
+    "prompt": { "version": "step-v1", "system": {
+      "uz": "Siz oshxona yordamchisisiz. Faqat nashr qilingan retsept qadamlariga tayaning. Qadamni faqat keyingisiga oʻtkazing. Xavfsizlikka zid maslahat bermang, ishonchsiz boʻlsangiz aniqlashtiring.",
+      "ru": "Вы помощник на кухне. Опирайтесь только на опубликованные шаги рецепта. Переходите только к следующему шагу. Не давайте небезопасных советов, при сомнении уточняйте.",
+      "en": "You are a kitchen assistant. Rely only on the published recipe steps. Only move to the next step. Never give unsafe advice; ask when unsure." } },
+    "params": { "max_output_tokens": 200 },
+    "pricing": { "version": "mock-p1", "input_per_1k": 0.00015, "output_per_1k": 0.0006, "per_image": 0.002, "per_audio_minute": 0.006 }
+  }
+}

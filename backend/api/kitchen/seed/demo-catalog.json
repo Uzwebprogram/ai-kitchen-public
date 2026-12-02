@@ -1,0 +1,1330 @@
+{
+ "categories": [
+  {
+   "slug": "plov",
+   "image": "plov",
+   "name": {
+    "uz": "Palovlar",
+    "ru": "Пловы",
+    "en": "Plov"
+   }
+  },
+  {
+   "slug": "soups",
+   "image": "shurpa",
+   "name": {
+    "uz": "Shoʻrvalar",
+    "ru": "Супы",
+    "en": "Soups"
+   }
+  },
+  {
+   "slug": "dough",
+   "image": "manti",
+   "name": {
+    "uz": "Xamir taomlari",
+    "ru": "Блюда из теста",
+    "en": "Dough dishes"
+   }
+  },
+  {
+   "slug": "salads",
+   "image": "salad",
+   "name": {
+    "uz": "Salatlar",
+    "ru": "Салаты",
+    "en": "Salads"
+   }
+  },
+  {
+   "slug": "pasta",
+   "image": "pasta",
+   "name": {
+    "uz": "Pasta",
+    "ru": "Паста",
+    "en": "Pasta"
+   }
+  },
+  {
+   "slug": "bowls",
+   "image": "bowl",
+   "name": {
+    "uz": "Bouldar",
+    "ru": "Боулы",
+    "en": "Bowls"
+   }
+  }
+ ],
+ "products": [
+  {
+   "slug": "rice",
+   "icon": "rice",
+   "name": {
+    "uz": "Guruch",
+    "ru": "Рис",
+    "en": "Rice"
+   },
+   "pantry_staple": false
+  },
+  {
+   "slug": "beef",
+   "icon": "meat",
+   "name": {
+    "uz": "Mol goʻshti",
+    "ru": "Говядина",
+    "en": "Beef"
+   },
+   "pantry_staple": false
+  },
+  {
+   "slug": "lamb",
+   "icon": "meat",
+   "name": {
+    "uz": "Qoʻy goʻshti",
+    "ru": "Баранина",
+    "en": "Lamb"
+   },
+   "pantry_staple": false
+  },
+  {
+   "slug": "chicken_fillet",
+   "icon": "meat",
+   "name": {
+    "uz": "Tovuq filesi",
+    "ru": "Куриное филе",
+    "en": "Chicken fillet"
+   },
+   "pantry_staple": false
+  },
+  {
+   "slug": "carrot",
+   "icon": "carrot",
+   "name": {
+    "uz": "Sabzi",
+    "ru": "Морковь",
+    "en": "Carrot"
+   },
+   "pantry_staple": false
+  },
+  {
+   "slug": "onion",
+   "icon": "onion",
+   "name": {
+    "uz": "Piyoz",
+    "ru": "Лук",
+    "en": "Onion"
+   },
+   "pantry_staple": false
+  },
+  {
+   "slug": "garlic",
+   "icon": "onion",
+   "name": {
+    "uz": "Sarimsoq",
+    "ru": "Чеснок",
+    "en": "Garlic"
+   },
+   "pantry_staple": false
+  },
+  {
+   "slug": "potato",
+   "icon": "potato",
+   "name": {
+    "uz": "Kartoshka",
+    "ru": "Картофель",
+    "en": "Potato"
+   },
+   "pantry_staple": false
+  },
+  {
+   "slug": "tomato",
+   "icon": "tomato",
+   "name": {
+    "uz": "Pomidor",
+    "ru": "Помидор",
+    "en": "Tomato"
+   },
+   "pantry_staple": false
+  },
+  {
+   "slug": "cucumber",
+   "icon": "greens",
+   "name": {
+    "uz": "Bodring",
+    "ru": "Огурец",
+    "en": "Cucumber"
+   },
+   "pantry_staple": false
+  },
+  {
+   "slug": "bell_pepper",
+   "icon": "greens",
+   "name": {
+    "uz": "Bulgʻor qalampiri",
+    "ru": "Болгарский перец",
+    "en": "Bell pepper"
+   },
+   "pantry_staple": false
+  },
+  {
+   "slug": "red_cabbage",
+   "icon": "onion",
+   "name": {
+    "uz": "Qizil karam",
+    "ru": "Краснокочанная капуста",
+    "en": "Red cabbage"
+   },
+   "pantry_staple": false
+  },
+  {
+   "slug": "avocado",
+   "icon": "greens",
+   "name": {
+    "uz": "Avokado",
+    "ru": "Авокадо",
+    "en": "Avocado"
+   },
+   "pantry_staple": false
+  },
+  {
+   "slug": "greens",
+   "icon": "greens",
+   "name": {
+    "uz": "Koʻkat",
+    "ru": "Зелень",
+    "en": "Herbs"
+   },
+   "pantry_staple": false
+  },
+  {
+   "slug": "egg",
+   "icon": "egg",
+   "name": {
+    "uz": "Tuxum",
+    "ru": "Яйцо",
+    "en": "Egg"
+   },
+   "pantry_staple": false
+  },
+  {
+   "slug": "parmesan",
+   "icon": "egg",
+   "name": {
+    "uz": "Parmezan",
+    "ru": "Пармезан",
+    "en": "Parmesan"
+   },
+   "pantry_staple": false
+  },
+  {
+   "slug": "pasta",
+   "icon": "rice",
+   "name": {
+    "uz": "Pasta",
+    "ru": "Паста",
+    "en": "Pasta"
+   },
+   "pantry_staple": false
+  },
+  {
+   "slug": "pesto",
+   "icon": "greens",
+   "name": {
+    "uz": "Pesto sousi",
+    "ru": "Соус песто",
+    "en": "Pesto"
+   },
+   "pantry_staple": false
+  },
+  {
+   "slug": "quinoa",
+   "icon": "rice",
+   "name": {
+    "uz": "Kinoa",
+    "ru": "Киноа",
+    "en": "Quinoa"
+   },
+   "pantry_staple": false
+  },
+  {
+   "slug": "lagman_noodles",
+   "icon": "rice",
+   "name": {
+    "uz": "Lagʻmon xamiri",
+    "ru": "Лапша для лагмана",
+    "en": "Lagman noodles"
+   },
+   "pantry_staple": false
+  },
+  {
+   "slug": "flour",
+   "icon": "rice",
+   "name": {
+    "uz": "Un",
+    "ru": "Мука",
+    "en": "Flour"
+   },
+   "pantry_staple": false
+  },
+  {
+   "slug": "puff_pastry",
+   "icon": "rice",
+   "name": {
+    "uz": "Qatlama xamir",
+    "ru": "Слоёное тесто",
+    "en": "Puff pastry"
+   },
+   "pantry_staple": false
+  },
+  {
+   "slug": "tail_fat",
+   "icon": "oil",
+   "name": {
+    "uz": "Dumba yogʻi",
+    "ru": "Курдючный жир",
+    "en": "Tail fat"
+   },
+   "pantry_staple": false
+  },
+  {
+   "slug": "vegetable_oil",
+   "icon": "oil",
+   "name": {
+    "uz": "Oʻsimlik yogʻi",
+    "ru": "Растительное масло",
+    "en": "Vegetable oil"
+   },
+   "pantry_staple": true
+  },
+  {
+   "slug": "olive_oil",
+   "icon": "oil",
+   "name": {
+    "uz": "Zaytun yogʻi",
+    "ru": "Оливковое масло",
+    "en": "Olive oil"
+   },
+   "pantry_staple": true
+  },
+  {
+   "slug": "cumin",
+   "icon": "greens",
+   "name": {
+    "uz": "Zira",
+    "ru": "Зира",
+    "en": "Cumin"
+   },
+   "pantry_staple": true
+  },
+  {
+   "slug": "black_pepper",
+   "icon": "greens",
+   "name": {
+    "uz": "Qora qalampir",
+    "ru": "Чёрный перец",
+    "en": "Black pepper"
+   },
+   "pantry_staple": true
+  },
+  {
+   "slug": "sesame",
+   "icon": "greens",
+   "name": {
+    "uz": "Kunjut",
+    "ru": "Кунжут",
+    "en": "Sesame"
+   },
+   "pantry_staple": true
+  },
+  {
+   "slug": "salt",
+   "icon": "rice",
+   "name": {
+    "uz": "Tuz",
+    "ru": "Соль",
+    "en": "Salt"
+   },
+   "pantry_staple": true
+  }
+ ],
+ "recipes": [
+  {
+   "slug": "plov",
+   "image": "plov",
+   "category": "plov",
+   "cuisine": "uz",
+   "minutes": 90,
+   "level": "medium",
+   "kcal": 640,
+   "protein_g": 22,
+   "carbs_g": 70,
+   "fat_g": 30,
+   "servings": 6,
+   "allergens": [],
+   "name": {
+    "uz": "Toshkent oshi",
+    "ru": "Ташкентский плов",
+    "en": "Tashkent plov"
+   },
+   "ingredients": [
+    {
+     "product": "rice",
+     "quantity": 500,
+     "unit": "g",
+     "name": {
+      "uz": "Guruch (devzira)",
+      "ru": "Рис (девзира)",
+      "en": "Rice (devzira)"
+     }
+    },
+    {
+     "product": "beef",
+     "quantity": 500,
+     "unit": "g",
+     "name": {
+      "uz": "Mol goʻshti",
+      "ru": "Говядина",
+      "en": "Beef"
+     }
+    },
+    {
+     "product": "carrot",
+     "quantity": 500,
+     "unit": "g",
+     "name": {
+      "uz": "Sabzi (sariq va qizil)",
+      "ru": "Морковь (жёлтая и красная)",
+      "en": "Carrots (yellow and red)"
+     }
+    },
+    {
+     "product": "onion",
+     "quantity": 2,
+     "unit": "pcs",
+     "name": {
+      "uz": "Piyoz",
+      "ru": "Лук",
+      "en": "Onions"
+     }
+    },
+    {
+     "product": "vegetable_oil",
+     "quantity": 150,
+     "unit": "ml",
+     "name": {
+      "uz": "Oʻsimlik yogʻi",
+      "ru": "Растительное масло",
+      "en": "Vegetable oil"
+     }
+    },
+    {
+     "product": "cumin",
+     "quantity": 1,
+     "unit": "tbsp",
+     "name": {
+      "uz": "Zira",
+      "ru": "Зира",
+      "en": "Cumin"
+     }
+    },
+    {
+     "product": "garlic",
+     "quantity": 1,
+     "unit": "head",
+     "name": {
+      "uz": "Sarimsoq",
+      "ru": "Чеснок",
+      "en": "Garlic"
+     }
+    },
+    {
+     "product": "salt",
+     "quantity": null,
+     "unit": "to_taste",
+     "name": {
+      "uz": "Tuz",
+      "ru": "Соль",
+      "en": "Salt"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "title": {
+      "uz": "Masalliqlarni tayyorlang",
+      "ru": "Подготовьте продукты",
+      "en": "Prepare the ingredients"
+     },
+     "body": {
+      "uz": "Guruchni 3 marta yuving va 30 daqiqa ivitib qoʻying. Sabzini somoncha qilib toʻgʻrang.",
+      "ru": "Промойте рис 3 раза и замочите на 30 минут. Нарежьте морковь соломкой.",
+      "en": "Rinse the rice 3 times and soak it for 30 minutes. Cut the carrots into thin strips."
+     },
+     "timer_seconds": 1800
+    },
+    {
+     "title": {
+      "uz": "Yogʻni qizdiring",
+      "ru": "Разогрейте масло",
+      "en": "Heat the oil"
+     },
+     "body": {
+      "uz": "Qozonda yogʻni tutun chiqquncha qizdiring, piyozni oltin rangga qadar qovuring.",
+      "ru": "Разогрейте масло в казане до лёгкого дымка, обжарьте лук до золотистого цвета.",
+      "en": "Heat the oil in the kazan until it just smokes, then fry the onions until golden."
+     },
+     "timer_seconds": null
+    },
+    {
+     "title": {
+      "uz": "Goʻshtni qovuring",
+      "ru": "Обжарьте мясо",
+      "en": "Brown the meat"
+     },
+     "body": {
+      "uz": "Goʻshtni qoʻshib, har tomoni qizarguncha 8–10 daqiqa qovuring.",
+      "ru": "Добавьте мясо и обжаривайте 8–10 минут до румяной корочки со всех сторон.",
+      "en": "Add the meat and brown it on all sides for 8–10 minutes."
+     },
+     "timer_seconds": 600
+    },
+    {
+     "title": {
+      "uz": "Sabzini qoʻshing",
+      "ru": "Добавьте морковь",
+      "en": "Add the carrots"
+     },
+     "body": {
+      "uz": "Sabzini qoʻshing va yumshaguncha 10 daqiqa aralashtirib turing. Zira va tuz soling.",
+      "ru": "Добавьте морковь и помешивайте 10 минут, пока не станет мягкой. Посолите и добавьте зиру.",
+      "en": "Add the carrots and stir for 10 minutes until soft. Add cumin and salt."
+     },
+     "timer_seconds": 600
+    },
+    {
+     "title": {
+      "uz": "Guruchni soling",
+      "ru": "Выложите рис",
+      "en": "Add the rice"
+     },
+     "body": {
+      "uz": "Zirvak ustiga guruchni tekis yoyib, 2 sm yuqoriga qaynoq suv quying.",
+      "ru": "Ровным слоем выложите рис на зирвак и залейте кипятком на 2 см выше риса.",
+      "en": "Spread the rice evenly over the base and pour boiling water 2 cm above it."
+     },
+     "timer_seconds": null
+    },
+    {
+     "title": {
+      "uz": "Damlang",
+      "ru": "Дайте настояться",
+      "en": "Let it steam"
+     },
+     "body": {
+      "uz": "Suv singgach, oʻrtaga sarimsoq qoʻyib, qopqoqni yoping va 25 daqiqa past olovda damlang.",
+      "ru": "Когда вода впитается, положите в центр чеснок, накройте крышкой и томите 25 минут на слабом огне.",
+      "en": "When the water is absorbed, put the garlic in the centre, cover and steam on low heat for 25 minutes."
+     },
+     "timer_seconds": 1500
+    }
+   ]
+  },
+  {
+   "slug": "lagman",
+   "image": "lagman",
+   "category": "dough",
+   "cuisine": "uz",
+   "minutes": 70,
+   "level": "hard",
+   "kcal": 520,
+   "protein_g": 25,
+   "carbs_g": 62,
+   "fat_g": 19,
+   "servings": 4,
+   "allergens": [
+    "gluten"
+   ],
+   "name": {
+    "uz": "Qoʻlda lagʻmon",
+    "ru": "Лагман ручной",
+    "en": "Hand-pulled lagman"
+   },
+   "ingredients": [
+    {
+     "product": "lagman_noodles",
+     "quantity": 500,
+     "unit": "g",
+     "name": {
+      "uz": "Lagʻmon xamiri",
+      "ru": "Лапша для лагмана",
+      "en": "Lagman noodles"
+     }
+    },
+    {
+     "product": "beef",
+     "quantity": 400,
+     "unit": "g",
+     "name": {
+      "uz": "Mol goʻshti",
+      "ru": "Говядина",
+      "en": "Beef"
+     }
+    },
+    {
+     "product": "bell_pepper",
+     "quantity": 2,
+     "unit": "pcs",
+     "name": {
+      "uz": "Bulgʻor qalampiri",
+      "ru": "Болгарский перец",
+      "en": "Bell peppers"
+     }
+    },
+    {
+     "product": "tomato",
+     "quantity": 3,
+     "unit": "pcs",
+     "name": {
+      "uz": "Pomidor",
+      "ru": "Помидоры",
+      "en": "Tomatoes"
+     }
+    },
+    {
+     "product": "garlic",
+     "quantity": 4,
+     "unit": "clove",
+     "name": {
+      "uz": "Sarimsoq",
+      "ru": "Чеснок",
+      "en": "Garlic"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "title": {
+      "uz": "Vajni tayyorlang",
+      "ru": "Приготовьте вадж",
+      "en": "Make the sauce"
+     },
+     "body": {
+      "uz": "Goʻsht va sabzavotlarni qovurib, suv qoʻshing.",
+      "ru": "Обжарьте мясо с овощами и добавьте воду.",
+      "en": "Fry the meat with the vegetables, then add water."
+     },
+     "timer_seconds": null
+    },
+    {
+     "title": {
+      "uz": "Xamirni choʻzing",
+      "ru": "Вытяните лапшу",
+      "en": "Pull the noodles"
+     },
+     "body": {
+      "uz": "Lagʻmon xamirini choʻzib, qaynoq suvda pishiring.",
+      "ru": "Вытяните лапшу и отварите в кипящей воде.",
+      "en": "Stretch the noodles and boil them in water."
+     },
+     "timer_seconds": null
+    },
+    {
+     "title": {
+      "uz": "Suzing",
+      "ru": "Подавайте",
+      "en": "Serve"
+     },
+     "body": {
+      "uz": "Xamirni kosaga solib, vaj quying.",
+      "ru": "Выложите лапшу в касу и полейте ваджем.",
+      "en": "Put the noodles in a bowl and pour the sauce over."
+     },
+     "timer_seconds": null
+    }
+   ]
+  },
+  {
+   "slug": "somsa",
+   "image": "somsa",
+   "category": "dough",
+   "cuisine": "uz",
+   "minutes": 75,
+   "level": "medium",
+   "kcal": 390,
+   "protein_g": 14,
+   "carbs_g": 30,
+   "fat_g": 24,
+   "servings": 8,
+   "allergens": [
+    "gluten",
+    "egg"
+   ],
+   "name": {
+    "uz": "Tandir somsa",
+    "ru": "Тандырная самса",
+    "en": "Tandoor somsa"
+   },
+   "ingredients": [
+    {
+     "product": "puff_pastry",
+     "quantity": 500,
+     "unit": "g",
+     "name": {
+      "uz": "Qatlama xamir",
+      "ru": "Слоёное тесто",
+      "en": "Puff pastry"
+     }
+    },
+    {
+     "product": "lamb",
+     "quantity": 500,
+     "unit": "g",
+     "name": {
+      "uz": "Qoʻy goʻshti",
+      "ru": "Баранина",
+      "en": "Lamb"
+     }
+    },
+    {
+     "product": "onion",
+     "quantity": 3,
+     "unit": "pcs",
+     "name": {
+      "uz": "Piyoz",
+      "ru": "Лук",
+      "en": "Onions"
+     }
+    },
+    {
+     "product": "sesame",
+     "quantity": 1,
+     "unit": "tbsp",
+     "name": {
+      "uz": "Kunjut",
+      "ru": "Кунжут",
+      "en": "Sesame"
+     }
+    },
+    {
+     "product": "egg",
+     "quantity": 1,
+     "unit": "pcs",
+     "name": {
+      "uz": "Tuxum (surtish uchun)",
+      "ru": "Яйцо (для смазки)",
+      "en": "Egg (for brushing)"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "title": {
+      "uz": "Qiyma tayyorlang",
+      "ru": "Приготовьте начинку",
+      "en": "Make the filling"
+     },
+     "body": {
+      "uz": "Goʻsht va piyozni mayda toʻgʻrab, tuz-ziravor qoʻshing.",
+      "ru": "Мелко нарежьте мясо и лук, добавьте соль и специи.",
+      "en": "Finely chop the meat and onions, season with salt and spices."
+     },
+     "timer_seconds": null
+    },
+    {
+     "title": {
+      "uz": "Shakl bering",
+      "ru": "Сформуйте",
+      "en": "Shape"
+     },
+     "body": {
+      "uz": "Xamirni yoyib, uchburchak shaklida tugib chiqing.",
+      "ru": "Раскатайте тесто и защипите самсу треугольником.",
+      "en": "Roll out the dough and fold it into triangles around the filling."
+     },
+     "timer_seconds": null
+    },
+    {
+     "title": {
+      "uz": "Pishiring",
+      "ru": "Выпекайте",
+      "en": "Bake"
+     },
+     "body": {
+      "uz": "Tuxum surtib, kunjut sepib, 220°C da 30–35 daqiqa pishiring.",
+      "ru": "Смажьте яйцом, посыпьте кунжутом и выпекайте 30–35 минут при 220 °C.",
+      "en": "Brush with egg, sprinkle with sesame and bake at 220 °C for 30–35 minutes."
+     },
+     "timer_seconds": 1950
+    }
+   ]
+  },
+  {
+   "slug": "manti",
+   "image": "manti",
+   "category": "dough",
+   "cuisine": "uz",
+   "minutes": 80,
+   "level": "medium",
+   "kcal": 450,
+   "protein_g": 20,
+   "carbs_g": 42,
+   "fat_g": 22,
+   "servings": 5,
+   "allergens": [
+    "gluten"
+   ],
+   "name": {
+    "uz": "Manti",
+    "ru": "Манты",
+    "en": "Manti"
+   },
+   "ingredients": [
+    {
+     "product": "flour",
+     "quantity": 500,
+     "unit": "g",
+     "name": {
+      "uz": "Un",
+      "ru": "Мука",
+      "en": "Flour"
+     }
+    },
+    {
+     "product": "lamb",
+     "quantity": 600,
+     "unit": "g",
+     "name": {
+      "uz": "Qoʻy goʻshti",
+      "ru": "Баранина",
+      "en": "Lamb"
+     }
+    },
+    {
+     "product": "onion",
+     "quantity": 4,
+     "unit": "pcs",
+     "name": {
+      "uz": "Piyoz",
+      "ru": "Лук",
+      "en": "Onions"
+     }
+    },
+    {
+     "product": "tail_fat",
+     "quantity": 100,
+     "unit": "g",
+     "name": {
+      "uz": "Dumba yogʻi",
+      "ru": "Курдючный жир",
+      "en": "Tail fat"
+     }
+    },
+    {
+     "product": "black_pepper",
+     "quantity": 1,
+     "unit": "tsp",
+     "name": {
+      "uz": "Zira, qalampir",
+      "ru": "Зира, перец",
+      "en": "Cumin and pepper"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "title": {
+      "uz": "Qiyma tayyorlang",
+      "ru": "Приготовьте фарш",
+      "en": "Make the filling"
+     },
+     "body": {
+      "uz": "Goʻsht, piyoz va dumbani mayda toʻgʻrab, ziravor qoʻshing.",
+      "ru": "Мелко нарежьте мясо, лук и курдюк, добавьте специи.",
+      "en": "Finely chop the meat, onions and tail fat, then add spices."
+     },
+     "timer_seconds": null
+    },
+    {
+     "title": {
+      "uz": "Tugib chiqing",
+      "ru": "Слепите манты",
+      "en": "Fold"
+     },
+     "body": {
+      "uz": "Xamirni yoyib, kvadratlarga boʻling va qiymani tugib chiqing.",
+      "ru": "Раскатайте тесто, нарежьте квадратами и защипите в них фарш.",
+      "en": "Roll out the dough, cut it into squares and fold the filling inside."
+     },
+     "timer_seconds": null
+    },
+    {
+     "title": {
+      "uz": "Bugʻda pishiring",
+      "ru": "Приготовьте на пару",
+      "en": "Steam"
+     },
+     "body": {
+      "uz": "Mantiqasqonda 40–45 daqiqa bugʻlang.",
+      "ru": "Готовьте в мантоварке 40–45 минут.",
+      "en": "Steam in a manti steamer for 40–45 minutes."
+     },
+     "timer_seconds": 2550
+    }
+   ]
+  },
+  {
+   "slug": "shurpa",
+   "image": "shurpa",
+   "category": "soups",
+   "cuisine": "uz",
+   "minutes": 120,
+   "level": "easy",
+   "kcal": 310,
+   "protein_g": 20,
+   "carbs_g": 18,
+   "fat_g": 18,
+   "servings": 6,
+   "allergens": [],
+   "name": {
+    "uz": "Shoʻrva",
+    "ru": "Шурпа",
+    "en": "Shurpa"
+   },
+   "ingredients": [
+    {
+     "product": "lamb",
+     "quantity": 700,
+     "unit": "g",
+     "name": {
+      "uz": "Qoʻy goʻshti (suyakli)",
+      "ru": "Баранина на кости",
+      "en": "Lamb on the bone"
+     }
+    },
+    {
+     "product": "potato",
+     "quantity": 4,
+     "unit": "pcs",
+     "name": {
+      "uz": "Kartoshka",
+      "ru": "Картофель",
+      "en": "Potatoes"
+     }
+    },
+    {
+     "product": "carrot",
+     "quantity": 2,
+     "unit": "pcs",
+     "name": {
+      "uz": "Sabzi",
+      "ru": "Морковь",
+      "en": "Carrots"
+     }
+    },
+    {
+     "product": "onion",
+     "quantity": 1,
+     "unit": "pcs",
+     "name": {
+      "uz": "Piyoz",
+      "ru": "Лук",
+      "en": "Onion"
+     }
+    },
+    {
+     "product": "greens",
+     "quantity": 1,
+     "unit": "bunch",
+     "name": {
+      "uz": "Koʻkat",
+      "ru": "Зелень",
+      "en": "Herbs"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "title": {
+      "uz": "Goʻshtni qaynating",
+      "ru": "Сварите мясо",
+      "en": "Boil the meat"
+     },
+     "body": {
+      "uz": "Goʻshtni sovuq suvga solib, koʻpigini olib turing.",
+      "ru": "Положите мясо в холодную воду и снимайте пену.",
+      "en": "Put the meat in cold water and skim off the foam."
+     },
+     "timer_seconds": null
+    },
+    {
+     "title": {
+      "uz": "Sabzavot qoʻshing",
+      "ru": "Добавьте овощи",
+      "en": "Add the vegetables"
+     },
+     "body": {
+      "uz": "Sabzi, piyoz va kartoshkani yirik toʻgʻrab qoʻshing.",
+      "ru": "Крупно нарежьте морковь, лук и картофель и добавьте в бульон.",
+      "en": "Cut the carrots, onion and potatoes into large pieces and add them."
+     },
+     "timer_seconds": null
+    },
+    {
+     "title": {
+      "uz": "Past olovda pishiring",
+      "ru": "Варите на слабом огне",
+      "en": "Simmer"
+     },
+     "body": {
+      "uz": "1,5 soat past olovda qaynating, koʻkat seping.",
+      "ru": "Варите 1,5 часа на слабом огне, посыпьте зеленью.",
+      "en": "Simmer on low heat for 1.5 hours and sprinkle with herbs."
+     },
+     "timer_seconds": 5400
+    }
+   ]
+  },
+  {
+   "slug": "bowl",
+   "image": "bowl",
+   "category": "bowls",
+   "cuisine": "int",
+   "minutes": 25,
+   "level": "easy",
+   "kcal": 480,
+   "protein_g": 38,
+   "carbs_g": 40,
+   "fat_g": 18,
+   "servings": 2,
+   "allergens": [
+    "egg"
+   ],
+   "name": {
+    "uz": "Tovuqli boul",
+    "ru": "Боул с курицей",
+    "en": "Chicken bowl"
+   },
+   "ingredients": [
+    {
+     "product": "chicken_fillet",
+     "quantity": 400,
+     "unit": "g",
+     "name": {
+      "uz": "Tovuq filesi",
+      "ru": "Куриное филе",
+      "en": "Chicken fillet"
+     }
+    },
+    {
+     "product": "quinoa",
+     "quantity": 200,
+     "unit": "g",
+     "name": {
+      "uz": "Kinoa",
+      "ru": "Киноа",
+      "en": "Quinoa"
+     }
+    },
+    {
+     "product": "egg",
+     "quantity": 4,
+     "unit": "pcs",
+     "name": {
+      "uz": "Tuxum",
+      "ru": "Яйца",
+      "en": "Eggs"
+     }
+    },
+    {
+     "product": "tomato",
+     "quantity": 3,
+     "unit": "pcs",
+     "name": {
+      "uz": "Pomidor",
+      "ru": "Помидоры",
+      "en": "Tomatoes"
+     }
+    },
+    {
+     "product": "greens",
+     "quantity": 1,
+     "unit": "bunch",
+     "name": {
+      "uz": "Koʻkat",
+      "ru": "Зелень",
+      "en": "Herbs"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "title": {
+      "uz": "Kinoani pishiring",
+      "ru": "Сварите киноа",
+      "en": "Cook the quinoa"
+     },
+     "body": {
+      "uz": "Kinoani yuvib, 15 daqiqa qaynating.",
+      "ru": "Промойте киноа и варите 15 минут.",
+      "en": "Rinse the quinoa and boil it for 15 minutes."
+     },
+     "timer_seconds": 900
+    },
+    {
+     "title": {
+      "uz": "Tovuqni qovuring",
+      "ru": "Обжарьте курицу",
+      "en": "Fry the chicken"
+     },
+     "body": {
+      "uz": "Fileni ziravor bilan 6–7 daqiqa qovuring.",
+      "ru": "Обжарьте филе со специями 6–7 минут.",
+      "en": "Fry the fillet with spices for 6–7 minutes."
+     },
+     "timer_seconds": 420
+    },
+    {
+     "title": {
+      "uz": "Yigʻing",
+      "ru": "Соберите боул",
+      "en": "Assemble"
+     },
+     "body": {
+      "uz": "Hammasini kosaga chiroyli qilib joylang.",
+      "ru": "Красиво выложите всё в миску.",
+      "en": "Arrange everything nicely in a bowl."
+     },
+     "timer_seconds": null
+    }
+   ]
+  },
+  {
+   "slug": "avocado-salad",
+   "image": "salad",
+   "category": "salads",
+   "cuisine": "int",
+   "minutes": 15,
+   "level": "easy",
+   "kcal": 330,
+   "protein_g": 5,
+   "carbs_g": 16,
+   "fat_g": 28,
+   "servings": 2,
+   "allergens": [],
+   "name": {
+    "uz": "Avokadoli salat",
+    "ru": "Салат с авокадо",
+    "en": "Avocado salad"
+   },
+   "ingredients": [
+    {
+     "product": "avocado",
+     "quantity": 2,
+     "unit": "pcs",
+     "name": {
+      "uz": "Avokado",
+      "ru": "Авокадо",
+      "en": "Avocados"
+     }
+    },
+    {
+     "product": "tomato",
+     "quantity": 4,
+     "unit": "pcs",
+     "name": {
+      "uz": "Pomidor",
+      "ru": "Помидоры",
+      "en": "Tomatoes"
+     }
+    },
+    {
+     "product": "cucumber",
+     "quantity": 2,
+     "unit": "pcs",
+     "name": {
+      "uz": "Bodring",
+      "ru": "Огурцы",
+      "en": "Cucumbers"
+     }
+    },
+    {
+     "product": "red_cabbage",
+     "quantity": 200,
+     "unit": "g",
+     "name": {
+      "uz": "Qizil karam",
+      "ru": "Краснокочанная капуста",
+      "en": "Red cabbage"
+     }
+    },
+    {
+     "product": "olive_oil",
+     "quantity": 30,
+     "unit": "ml",
+     "name": {
+      "uz": "Zaytun yogʻi",
+      "ru": "Оливковое масло",
+      "en": "Olive oil"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "title": {
+      "uz": "Sabzavotlarni yuving",
+      "ru": "Вымойте овощи",
+      "en": "Wash the vegetables"
+     },
+     "body": {
+      "uz": "Barcha sabzavotlarni yuvib, quriting.",
+      "ru": "Вымойте и обсушите все овощи.",
+      "en": "Wash and dry all the vegetables."
+     },
+     "timer_seconds": null
+    },
+    {
+     "title": {
+      "uz": "Toʻgʻrang",
+      "ru": "Нарежьте",
+      "en": "Chop"
+     },
+     "body": {
+      "uz": "Avokado va bodringni boʻlakchalarga, karamni ingichka toʻgʻrang.",
+      "ru": "Нарежьте авокадо и огурцы кусочками, капусту — тонкой соломкой.",
+      "en": "Cut the avocado and cucumber into pieces and slice the cabbage thinly."
+     },
+     "timer_seconds": null
+    },
+    {
+     "title": {
+      "uz": "Yigʻing",
+      "ru": "Заправьте",
+      "en": "Dress"
+     },
+     "body": {
+      "uz": "Yogʻ, limon sharbati va tuz bilan aralashtiring.",
+      "ru": "Перемешайте с маслом, лимонным соком и солью.",
+      "en": "Toss with the oil, lemon juice and salt."
+     },
+     "timer_seconds": null
+    }
+   ]
+  },
+  {
+   "slug": "pesto-pasta",
+   "image": "pasta",
+   "category": "pasta",
+   "cuisine": "int",
+   "minutes": 20,
+   "level": "easy",
+   "kcal": 560,
+   "protein_g": 18,
+   "carbs_g": 68,
+   "fat_g": 24,
+   "servings": 4,
+   "allergens": [
+    "nuts",
+    "gluten",
+    "milk"
+   ],
+   "name": {
+    "uz": "Pesto pasta",
+    "ru": "Паста песто",
+    "en": "Pesto pasta"
+   },
+   "ingredients": [
+    {
+     "product": "pasta",
+     "quantity": 400,
+     "unit": "g",
+     "name": {
+      "uz": "Farfalle pastasi",
+      "ru": "Паста фарфалле",
+      "en": "Farfalle pasta"
+     }
+    },
+    {
+     "product": "pesto",
+     "quantity": 150,
+     "unit": "g",
+     "name": {
+      "uz": "Pesto sousi (yongʻoqli)",
+      "ru": "Соус песто (с орехами)",
+      "en": "Pesto (with nuts)"
+     }
+    },
+    {
+     "product": "tomato",
+     "quantity": 3,
+     "unit": "pcs",
+     "name": {
+      "uz": "Pomidor",
+      "ru": "Помидоры",
+      "en": "Tomatoes"
+     }
+    },
+    {
+     "product": "parmesan",
+     "quantity": 60,
+     "unit": "g",
+     "name": {
+      "uz": "Parmezan",
+      "ru": "Пармезан",
+      "en": "Parmesan"
+     }
+    },
+    {
+     "product": "salt",
+     "quantity": null,
+     "unit": "to_taste",
+     "name": {
+      "uz": "Tuz",
+      "ru": "Соль",
+      "en": "Salt"
+     }
+    }
+   ],
+   "steps": [
+    {
+     "title": {
+      "uz": "Suvni qaynating",
+      "ru": "Вскипятите воду",
+      "en": "Boil the water"
+     },
+     "body": {
+      "uz": "Katta qozonda suvni tuzlab qaynating.",
+      "ru": "Вскипятите подсоленную воду в большой кастрюле.",
+      "en": "Bring a large pot of salted water to the boil."
+     },
+     "timer_seconds": null
+    },
+    {
+     "title": {
+      "uz": "Pastani pishiring",
+      "ru": "Сварите пасту",
+      "en": "Cook the pasta"
+     },
+     "body": {
+      "uz": "Qadoqdagi vaqtdan 1 daqiqa kam pishiring, bir stakan suvini saqlab qoling.",
+      "ru": "Варите на минуту меньше, чем указано на упаковке, сохраните стакан воды.",
+      "en": "Cook 1 minute less than the packet says and keep a cup of the water."
+     },
+     "timer_seconds": 540
+    },
+    {
+     "title": {
+      "uz": "Sous bilan aralashtiring",
+      "ru": "Смешайте с соусом",
+      "en": "Toss with the sauce"
+     },
+     "body": {
+      "uz": "Pastani pesto va ozgina suv bilan aralashtiring, pomidor qoʻshing.",
+      "ru": "Смешайте пасту с песто и небольшим количеством воды, добавьте помидоры.",
+      "en": "Toss the pasta with the pesto and a little water, then add the tomatoes."
+     },
+     "timer_seconds": null
+    }
+   ]
+  }
+ ]
+}

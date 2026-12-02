@@ -1,0 +1,357 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AI Kitchen · Live Gateway (live cooking stream)",
+    "version": "0.1.0",
+    "description": "WebSocket protocol (GET {ws_url}?ticket=..&lang=uz|ru|en, JSON text frames). The ticket is single use and expires after expires_in seconds; a used, expired or forged ticket gets HTTP 401 TICKET_INVALID before the upgrade.\n\nApp to server:\n- {\"type\":\"utterance\",\"request_id\":\"8-64 chars\",\"text\":\"1-1000 chars\"}: what the cook said (after on-device speech to text) or typed. A new utterance interrupts the previous answer.\n- {\"type\":\"frame\",\"request_id\":\"..\",\"image_base64\":\"..\"}: a camera frame, at most 2 MB decoded. One frame at a time and at most one per second; extra frames get dropped, never queued. Frames never interrupt an answer.\n- {\"type\":\"interrupt\"} or {\"type\":\"cancel\",\"request_id\":\"..\"}: stop the current answer (stop speaking it). Its late result is never sent and never changes the step.\n- {\"type\":\"action\",\"action_id\":\"uuid\",\"base_version\":n,\"action\":{\"type\":\"advance\"|\"back\"|\"go_to\"|\"start_timer\"|...,\"step\"?,\"seconds\"?,...}}: a tap, applied by Kitchen exactly as POST /v1/me/cooking-sessions/{id}/actions.\n- {\"type\":\"resync\"}: send the confirmed state again. {\"type\":\"ping\"}: answered with pong.\n\nServer to app:\n- snapshot {session}: on connect, after resync, and when another device changed the session. session is the Kitchen CookingSession.\n- suggestion {request_id, status ok|clarify, observation, suggestion{action stay|advance|answer, step_index, text}, reason, applied, requires_confirmation, session?, source{provider, model, config_version, prompt_version, fallback_used}}: say suggestion.text. source tells which model answered (provider local = our own model; fallback_used true = the backup answered). applied true means a spoken \"next\" moved the step (session holds the new state). requires_confirmation true means the camera saw the step done: show a confirm button that sends an advance action. reason state_changed means the state moved meanwhile; session holds the confirmed state. reason unsafe_advice, step_mismatch, unknown_allergen, low_confidence or invalid_format comes with status clarify and a safe text.\n- cancelled {request_id}: the answer was stopped.\n- dropped {request_id, reason busy|rate}: a frame was skipped.\n- degraded {request_id, reason quota_exceeded|ai_unavailable|ai_timeout, allowed_mode manual, message, details}: continue with the recipe steps by hand.\n- action_result {action_id, applied, session}; conflict {action_id, session}: a stale base_version, redraw from session.\n- error {request_id|action_id, code, message, details, retryable}.\n- pong.\n\nThe server pings every 25 s; a client too slow to read its messages is disconnected (close 1008). Close 4404: the session is no longer available. On reconnect get a new ticket, then use the first snapshot."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8000",
+      "description": "Tickets, through the API gateway"
+    },
+    {
+      "url": "ws://localhost:8100",
+      "description": "The stream, Live Gateway directly"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "customer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "Access token from /v1/auth/otp/verify or /v1/auth/refresh"
+      }
+    },
+    "schemas": {
+      "Ticket": {
+        "type": "object",
+        "required": [
+          "ticket",
+          "expires_in",
+          "ws_url"
+        ],
+        "properties": {
+          "ticket": {
+            "type": "string",
+            "description": "Opaque, single use"
+          },
+          "expires_in": {
+            "type": "integer",
+            "description": "Seconds"
+          },
+          "ws_url": {
+            "type": "string",
+            "description": "Dial ws_url?ticket=.."
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message",
+              "details",
+              "request_id",
+              "retryable"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "enum": [
+                  "VALIDATION_ERROR",
+                  "AUTH_REQUIRED",
+                  "AUTH_INVALID_TOKEN",
+                  "TICKET_INVALID",
+                  "NOT_FOUND",
+                  "SESSION_CLOSED",
+                  "VERSION_CONFLICT",
+                  "QUOTA_EXCEEDED",
+                  "AI_UNAVAILABLE",
+                  "RATE_LIMITED",
+                  "SERVICE_UNAVAILABLE",
+                  "INTERNAL_ERROR"
+                ]
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object"
+              },
+              "request_id": {
+                "type": "string"
+              },
+              "retryable": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/v1/live/tickets": {
+      "post": {
+        "operationId": "createLiveTicket",
+        "security": [
+          {
+            "customer": []
+          }
+        ],
+        "summary": "A single-use ticket to open the live stream of your own active or paused cooking session",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "session_id"
+                ],
+                "properties": {
+                  "session_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Ticket",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Ticket"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad session_id",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ],
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "VALIDATION_ERROR"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No or invalid token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ],
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "AUTH_REQUIRED",
+                            "AUTH_INVALID_TOKEN"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such session for this account",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ],
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "NOT_FOUND"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The session is completed or abandoned",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ],
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "SESSION_CLOSED"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "A dependency is unavailable; retryable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ],
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "SERVICE_UNAVAILABLE"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/live/ws": {
+      "get": {
+        "operationId": "openLiveStream",
+        "security": [],
+        "summary": "WebSocket upgrade on the Live Gateway (ws://localhost:8100). See the protocol in info.description",
+        "parameters": [
+          {
+            "name": "ticket",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "uz",
+                "ru",
+                "en"
+              ]
+            },
+            "description": "Default: the language the ticket was asked in"
+          }
+        ],
+        "responses": {
+          "101": {
+            "description": "Switching protocols"
+          },
+          "401": {
+            "description": "Used, expired or forged ticket",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ],
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "TICKET_INVALID"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Ticket store unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ],
+                  "properties": {
+                    "error": {
+                      "properties": {
+                        "code": {
+                          "enum": [
+                            "SERVICE_UNAVAILABLE"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

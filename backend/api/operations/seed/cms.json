@@ -1,0 +1,59 @@
+{
+  "home": {
+    "greeting": { "uz": "Bugun nima pishiramiz?", "ru": "Что приготовим сегодня?", "en": "What shall we cook today?" },
+    "banners": [
+      { "id": "premium-trial", "action": "premium", "image": "premium",
+        "title": { "uz": "Premium — 7 kun bepul", "ru": "Premium — 7 дней бесплатно", "en": "Premium — 7 days free" },
+        "subtitle": { "uz": "Cheksiz AI sessiyalar va skanerlash", "ru": "Безлимитные AI-сессии и сканирование", "en": "Unlimited AI sessions and scans" } },
+      { "id": "air-fryer", "action": "device", "image": "fryer",
+        "title": { "uz": "Aqlli aerogril tez kunda", "ru": "Умный аэрогриль скоро", "en": "Smart air fryer coming soon" },
+        "subtitle": { "uz": "Kutish roʻyxatiga yoziling", "ru": "Запишитесь в лист ожидания", "en": "Join the waitlist" } }
+    ],
+    "sections": ["continue", "popular", "uz", "int"]
+  },
+  "device_card": {
+    "badge": { "uz": "Tez kunda", "ru": "Скоро", "en": "Coming soon" },
+    "title": { "uz": "Aqlli aerogril", "ru": "Умный аэрогриль", "en": "Smart air fryer" },
+    "subtitle": { "uz": "AI Kitchen bilan ishlashga moʻljallangan qurilma. Narx va sotuv sanasi tasdiqlangach eʼlon qilinadi.",
+                  "ru": "Устройство для работы с AI Kitchen. Цена и дата продаж будут объявлены после утверждения.",
+                  "en": "A device built to work with AI Kitchen. Price and launch date will be announced once confirmed." },
+    "features": [
+      { "icon": "sparkle", "title": { "uz": "Retsept boʻyicha tayyor rejimlar", "ru": "Готовые режимы по рецепту", "en": "Ready modes from the recipe" },
+        "subtitle": { "uz": "Ilovadagi retseptdan bir tegishda", "ru": "Одним касанием из рецепта в приложении", "en": "One tap from a recipe in the app" } },
+      { "icon": "camera", "title": { "uz": "Pishish jarayonini kuzatish", "ru": "Наблюдение за готовкой", "en": "Watching the cooking" },
+        "subtitle": { "uz": "Qurilma sinovdan oʻtgach", "ru": "После испытаний устройства", "en": "Once the device passes testing" } },
+      { "icon": "shield", "title": { "uz": "Xavfsizlik birinchi oʻrinda", "ru": "Безопасность прежде всего", "en": "Safety first" },
+        "subtitle": { "uz": "Har bir model alohida sinovdan oʻtadi", "ru": "Каждая модель проходит отдельные испытания", "en": "Every model is tested separately" } }
+    ],
+    "faq": [
+      { "q": { "uz": "Qachon sotuvga chiqadi?", "ru": "Когда начнутся продажи?", "en": "When will it go on sale?" },
+        "a": { "uz": "Sana sinovlar va sertifikatlashdan keyin eʼlon qilinadi. Roʻyxatdagilar birinchi boʻlib xabar oladi.",
+               "ru": "Дату объявим после испытаний и сертификации. Участники листа ожидания узнают первыми.",
+               "en": "The date follows testing and certification. People on the waitlist hear first." } },
+      { "q": { "uz": "Ilovasiz ishlaydimi?", "ru": "Работает без приложения?", "en": "Does it work without the app?" },
+        "a": { "uz": "Ha, qurilma oʻz boshqaruv paneliga ega. Ilova qoʻshimcha retsept rejimlarini beradi.",
+               "ru": "Да, у устройства своя панель управления. Приложение добавляет режимы по рецептам.",
+               "en": "Yes, it has its own control panel. The app adds recipe modes." } },
+      { "q": { "uz": "Maʼlumotlarim qanday ishlatiladi?", "ru": "Как используются мои данные?", "en": "How is my data used?" },
+        "a": { "uz": "Faqat siz tanlagan kanal orqali qurilma haqida xabar berish uchun. Roziligingizni istalgan vaqtda qaytarib olishingiz mumkin.",
+               "ru": "Только чтобы сообщить об устройстве через выбранный вами канал. Согласие можно отозвать в любой момент.",
+               "en": "Only to tell you about the device through the channel you chose. You can withdraw consent at any time." } }
+    ],
+    "consent": {
+      "text_version": "v1.2",
+      "device_launch": { "uz": "Aerogril chiqishi haqida tanlangan kanallar orqali xabar olishga roziman.",
+                         "ru": "Согласен получать сообщения о выходе аэрогриля по выбранным каналам.",
+                         "en": "I agree to hear about the air fryer launch through the channels I chose." },
+      "marketing": { "uz": "Aksiyalar va yangiliklar haqida ham xabar bering (ixtiyoriy)",
+                     "ru": "Сообщайте также об акциях и новостях (необязательно)",
+                     "en": "Also tell me about offers and news (optional)" }
+    },
+    "cities": ["Toshkent", "Samarqand", "Buxoro", "Andijon", "Namangan", "Fargʻona", "Qarshi", "Nukus"]
+  },
+  "app_config": {
+    "min_version": { "ios": "1.0.0", "android": "1.0.0" },
+    "maintenance": { "active": false,
+      "message": { "uz": "Texnik ishlar olib borilmoqda. Birozdan soʻng qayting.", "ru": "Идут технические работы. Загляните чуть позже.", "en": "Maintenance in progress. Please come back soon." } },
+    "flags": { "fryer_card": true, "scan_multi": true, "voice_barge": true, "daily_bonus": false }
+  }
+}
